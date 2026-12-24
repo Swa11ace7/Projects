@@ -4,7 +4,7 @@ Terraform configuration that builds the lab network and compute resources in AWS
 What it creates
 Key pair (aws_key_pair.lab) from a local public key.
 
-Security groups for the bastion, backup and test client instances.
+Security groups for the bastion, backup, and test client instances.
 
 Gateways: NAT gateway for private subnet outbound access and a virtual private gateway (VPN) with route propagation.
 
@@ -17,3 +17,5 @@ bastion - public subnet, public IP, admin entry point.
 test_client - public subnet, public IP, used to test connectivity.
 
 backup - private subnet, reachable through the bastion.
+
+This tests the security and boundaries of the VPC, as well as the ability to transfer files securely in a Hybrid environment.
