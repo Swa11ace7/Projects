@@ -1,0 +1,19 @@
+AWS Hybrid Network Lab (Terraform)
+Terraform configuration that builds the lab network and compute resources in AWS (us-west-2) on top of an existing VPC and subnets.
+
+What it creates
+Key pair (aws_key_pair.lab) from a local public key.
+
+Security groups for the bastion, backup and test client instances.
+
+Gateways: NAT gateway for private subnet outbound access and a virtual private gateway (VPN) with route propagation.
+
+Route tables: a private route table associated with the private subnet, plus VPN route propagation on the lab's existing public route table.
+
+EC2 instances:
+
+bastion - public subnet, public IP, admin entry point.
+
+test_client - public subnet, public IP, used to test connectivity.
+
+backup - private subnet, reachable through the bastion.
